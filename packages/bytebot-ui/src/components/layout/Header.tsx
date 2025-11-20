@@ -51,10 +51,10 @@ export function Header() {
             <Image
               src={
                 resolvedTheme === "dark"
-                  ? "/bytebot_transparent_logo_white.svg"
-                  : "/bytebot_transparent_logo_dark.svg"
+                  ? "/advigrow_logo_dark.svg"
+                  : "/advigrow_logo_light.svg"
               }
-              alt="Bytebot Logo"
+              alt="Advigrow Sandbox Logo"
               width={100}
               height={30}
               className="h-8 w-auto"

@@ -25,7 +25,7 @@ services:
     container_name: bytebot-postgres
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_USER=postgres
@@ -40,7 +40,7 @@ services:
       context: ../packages/
       dockerfile: bytebot-agent/Dockerfile
     # Use pre-built image
-    image: ghcr.io/bytebot-ai/bytebot-agent:edge
+    # image: ghcr.io/bytebot-ai/bytebot-agent:edge
     container_name: bytebot-agent
     restart: unless-stopped
     ports:
