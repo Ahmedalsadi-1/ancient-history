@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: lavague-contexts-ollama
+Version: 0.1.0
+Summary: Ollama context for Lavague - completely local LLM and embeddings
+Author: Custom Ollama Context
+Requires-Python: >=3.8
+Requires-Dist: lavague-core
+Requires-Dist: llama-index-llms-ollama
+Requires-Dist: llama-index-embeddings-ollama
+Dynamic: author
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
