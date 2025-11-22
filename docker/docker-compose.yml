@@ -35,6 +35,25 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  bytebot-llm-proxy:
+    build:
+      context: ../packages/
+      dockerfile: bytebot-llm-proxy/Dockerfile
+    # Use pre-built image
+    image: ghcr.io/bytebot-ai/bytebot-llm-proxy:edge
+    container_name: bytebot-llm-proxy
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - postgres
+    networks:
+      - bytebot-network
+
   bytebot-agent:
     build:
       context: ../packages/
@@ -51,8 +70,10 @@ services:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - BYTEBOT_LLM_PROXY_URL=${BYTEBOT_LLM_PROXY_URL:-http://bytebot-llm-proxy:4000}
     depends_on:
       - postgres
+      - bytebot-llm-proxy
     networks:
       - bytebot-network
 

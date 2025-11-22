@@ -33,13 +33,49 @@ model_list:
       model: gemini/gemini-2.5-flash-lite-preview-09-2025
       api_key: os.environ/GEMINI_API_KEY
 
-  # Local Models
-  - model_name: local-ollama
+   # Local Models
+  - model_name: ollama-gemini-3-pro
     litellm_params:
-      model: ollama/llama3
-      api_base: http://host.docker.internal:11434
+      model: ollama/gemini-3-pro-preview
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-qwen3-coder
+    litellm_params:
+      model: ollama/qwen3-coder:480b-cloud
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-deepseek-v3.1
+    litellm_params:
+      model: ollama/deepseek-v3.1:671b-cloud
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-llava
+    litellm_params:
+      model: ollama/llava:7b
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-minimax-m2
+    litellm_params:
+      model: ollama/minimax-m2:cloud
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-gpt-oss-120b
+    litellm_params:
+      model: ollama/gpt-oss:120b-cloud
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-qwen2.5-coder
+    litellm_params:
+      model: ollama/qwen2.5-coder:7b
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-codellama
+    litellm_params:
+      model: ollama/codellama:7b
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-qwen3-vl
+    litellm_params:
+      model: ollama/qwen3-vl:4b
+      api_base: http://192.168.1.118:11434
+  - model_name: ollama-gpt-oss-20b
+    litellm_params:
+      model: ollama/gpt-oss:20b
+      api_base: http://192.168.1.118:11434
   - model_name: local-vllm
     litellm_params:
       model: openai/hosted-vllm
-      api_base: http://host.docker.internal:3517/v1
+      api_base: http://172.18.0.1:3517/v1
       api_key: "EMPTY"

@@ -90,7 +90,7 @@ export class TasksController {
         const models: BytebotAgentModel[] = proxyModels.data.map(
           (model: any) => ({
             provider: 'proxy',
-            name: model.litellm_params.model,
+            name: model.model_name,
             title: model.model_name,
             contextWindow: 128000,
           }),
