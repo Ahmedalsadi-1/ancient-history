@@ -25,7 +25,7 @@ services:
     container_name: bytebot-postgres
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_USER=postgres
@@ -34,6 +34,17 @@ services:
       - bytebot-network
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bytebot-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - bytebot-network
 
   bytebot-llm-proxy:
     build:
@@ -51,6 +62,7 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
     depends_on:
       - postgres
+      - ollama
     networks:
       - bytebot-network
 
@@ -85,7 +97,7 @@ services:
         - BYTEBOT_AGENT_BASE_URL=${BYTEBOT_AGENT_BASE_URL:-http://bytebot-agent:9991}
         - BYTEBOT_DESKTOP_VNC_URL=${BYTEBOT_DESKTOP_VNC_URL:-http://bytebot-desktop:9990/websockify}
     # Use pre-built image
-    image: ghcr.io/bytebot-ai/bytebot-ui:edge
+    image: bytebot-ui:kronos
     container_name: bytebot-ui
     restart: unless-stopped
     ports:
@@ -104,4 +116,5 @@ networks:
     driver: bridge
 
 volumes:
-  postgres_data:
+   postgres_data:
+   ollama_data:

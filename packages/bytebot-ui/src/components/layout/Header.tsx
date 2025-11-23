@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+"use client";
+
+import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { useTheme } from "next-themes";
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -13,14 +13,7 @@ import {
 import { usePathname } from "next/navigation";
 
 export function Header() {
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-
-  // After mounting, we can safely show the theme-dependent content
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Function to determine if a link is active
   const isActive = (path: string) => {
@@ -35,35 +28,25 @@ export function Header() {
     const baseClasses =
       "flex items-center gap-1.5 transition-colors px-3 py-1.5 rounded-lg";
     const activeClasses =
-      "bg-bytebot-bronze-light-a3 text-bytebot-bronze-light-12";
+      "bg-primary text-primary-foreground";
     const inactiveClasses =
-      "text-bytebot-bronze-dark-9 hover:bg-bytebot-bronze-light-a1 hover:text-bytebot-bronze-light-12";
+      "text-muted-foreground hover:bg-accent hover:text-accent-foreground";
 
     return `${baseClasses} ${isActive(path) ? activeClasses : inactiveClasses}`;
   };
 
   return (
-    <header className="bg-background flex items-center justify-between border-b p-4">
+    <header className="bg-card border-border flex items-center justify-between border-b p-4">
       <div className="flex items-center gap-6">
         {/* Logo without link */}
         <div>
-          {mounted ? (
-            <Image
-              src={
-                resolvedTheme === "dark"
-                  ? "/advigrow_logo_dark.svg"
-                  : "/advigrow_logo_light.svg"
-              }
-              alt="Advigrow Sandbox Logo"
-              width={100}
-              height={30}
-              className="h-8 w-auto"
-            />
-          ) : (
-            <div className="h-8 w-[110px]" />
-          )}
+          <img
+            src="/bytebot_transparent_logo_white.svg"
+            alt="KRONOS Logo"
+            className="h-8 w-auto"
+          />
         </div>
-        <div className="border-bytebot-bronze-dark-11 h-5 border border-l-[0.5px]"></div>
+        <div className="border-border h-5 border border-l-[0.5px]"></div>
         <div className="flex items-center gap-2">
           <Link href="/" className={getLinkClasses("/")}>
             <HugeiconsIcon icon={Home01Icon} className="h-4 w-4" />

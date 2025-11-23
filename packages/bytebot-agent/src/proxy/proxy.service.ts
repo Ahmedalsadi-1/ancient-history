@@ -68,7 +68,8 @@ export class ProxyService implements BytebotAgentService {
         messages: chatMessages,
         max_tokens: 8192,
         ...(useTools && { tools: proxyTools }),
-        reasoning_effort: 'high',
+        // Only add reasoning_effort for non-Ollama models
+        ...(!model.startsWith('ollama-') && { reasoning_effort: 'high' }),
       };
 
       // Make the API call

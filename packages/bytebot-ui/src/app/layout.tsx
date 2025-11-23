@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Advigrow's Sandbox Machine",
+  title: "KRONOS",
   description: "Bytebot is the container for desktop agents.",
 };
 

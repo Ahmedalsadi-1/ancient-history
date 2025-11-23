@@ -138,21 +138,31 @@ export default function Home() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <Header />
+      <header className="bg-background flex items-center justify-between border-b p-4">
+        <div className="flex items-center gap-6">
+          <div>
+            <img
+              src="/bytebot_transparent_logo_white.svg"
+              alt="KRONOS Logo"
+              className="h-8 w-auto"
+            />
+          </div>
+        </div>
+      </header>
 
       <main className="flex flex-1 flex-col overflow-hidden">
         {/* Desktop grid layout (50/50 split) - only visible on large screens */}
         <div className="hidden h-full p-8 lg:grid lg:grid-cols-2 lg:gap-8">
           {/* Main content area */}
-          <div className="flex flex-col items-center overflow-y-auto">
-            <div className="flex w-full max-w-xl flex-col items-center">
-              <div className="mb-6 flex w-full flex-col items-start justify-start">
-                <h1 className="text-bytebot-bronze-light-12 mb-1 text-2xl">
-                  What can I help you get done?
-                </h1>
-              </div>
+           <div className="flex flex-col items-center overflow-y-auto">
+             <div className="flex w-full max-w-xl flex-col items-center">
+               <div className="mb-6 flex w-full flex-col items-start justify-start">
+                 <h1 className="text-foreground mb-1 text-2xl">
+                   What can I help you get done?
+                 </h1>
+               </div>
 
-              <div className="bg-bytebot-bronze-light-2 border-bytebot-bronze-light-7 mb-10 w-full rounded-2xl border p-2">
+               <div className="bg-card border-border mb-10 w-full rounded-2xl border p-2">
                 <ChatInput
                   input={input}
                   isLoading={isLoading}
